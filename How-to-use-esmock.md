@@ -121,7 +121,7 @@ test('should mock module using inline async import`', async t => {
 });
 ```
 
-If there are not many tests or if tests complete in separate processes, skipping `esmock.purge()` is OK (if you don't have hundreds of tests, its OK to skip)
+If there are few tests (less than 300, say) and if mocking data are small, skipping `esmock.purge()` is OK. Most unit-test frameworks end the process or thread holding each test, freeing important parts from memory.
 
 
 [0]: http://www.bumblehead.com "bumblehead"
