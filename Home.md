@@ -64,7 +64,7 @@ Where `__mock_value__` could be a `string`, `function`, `class`, or anything els
 
 Here's an example, mocking a named module, as well as a local JS file. In this example, we're testing `./src/main.js` and mocking the modules and files it imports.
 
-**./src/main.js**:
+_./src/main.js_
 ```javascript
 import serializer from 'serializepkg';
 import someDefaultExport from './someModule.js';
@@ -74,7 +74,7 @@ export default () => {
 }
 ```
 
-**./tests/main.js**:
+_./tests/main.js_
 ```javascript
 test('should mock modules and local files at same time', async t => {
   const main = await esmock('../src/main.js', {
@@ -92,7 +92,7 @@ test('should mock modules and local files at same time', async t => {
 });
 ```
 
-## example mocking await import('modulename')
+## example mocking await import
 
 Before `esmock` returns a module, by default it deletes mocked definitions for that module. When mocking 'await import',  use `esmock.p( ... )` rather than `esmock( ... )` so that mocked definitions won't be deleted and async imports may use them during test runtime after the module is returned.
 
@@ -107,7 +107,7 @@ export default async function usesAwaitImport (config) {
 };
 ```
 
-Use `esmock.p()` to load that file,
+Use `esmock.p()` to load that file. Many unit-test frameworks end the process or thread holding each test, freeing important parts from memory and you might not need to call purge as demonstrated below,
 ``` javascript
 test('should mock module using inline async import`', async t => {
   const usesAwaitImport = await esmock.p('./local/usesAwaitImport.mjs', {
@@ -119,9 +119,8 @@ test('should mock module using inline async import`', async t => {
   esmock.purge(usesAwaitImport); // esmock.purge clears the cache
 });
 ```
- Most unit-test frameworks end the process or thread holding each test, freeing important parts from memory and you might not need to call purge.
 
 
-[0]: http://www.bumblehead.com "bumblehead"
-[1]: https://github.com/iambumblehead/esmock/workflows/nodejs-ci/badge.svg "nodejs-ci pipeline"
-[2]: https://github.com/iambumblehead/esmock "esmock"
+## credit
+
+Credit to [Gil Tayar](https://github.com/giltayar) for showing a way to mock modules in his [blog post here.](https://dev.to/giltayar/mock-all-you-want-supporting-es-modules-in-the-testdouble-js-mocking-library-3gh1)
