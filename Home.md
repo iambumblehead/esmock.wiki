@@ -37,7 +37,6 @@ The `targetModuleExports` is the default export, or it can be destructured to re
 ```javascript
 const defaultExport = // Grabbing the default export
    await esmock('../src/my-module.js', childMocks, globalMocks)
-// Grabbing both the default export and a named export
 const { default: defaultExport, namedExport } = // Grabbing both default and named
    await esmock('../src/my-module.js', childMocks, globalMocks)
 ```
