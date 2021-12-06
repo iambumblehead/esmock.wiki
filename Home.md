@@ -35,10 +35,11 @@ const targetModuleExports = await esmock(
 
 The `targetModuleExports` is the default export, or it can be destructured to retrieve named exports.
 ```javascript
-// Grabbing the default export
-const defaultExport = await esmock('../src/my-module.js', childMocks, globalMocks)
+const defaultExport = // Grabbing the default export
+   await esmock('../src/my-module.js', childMocks, globalMocks)
 // Grabbing both the default export and a named export
-const { default: defaultExport, namedExport } = await esmock('../src/my-module.js', childMocks, globalMocks)
+const { default: defaultExport, namedExport } = // Grabbing both default and named
+   await esmock('../src/my-module.js', childMocks, globalMocks)
 ```
 
 The `*mocks` parameters follow the below syntax:
