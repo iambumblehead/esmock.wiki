@@ -20,7 +20,7 @@ Install `esmock` and update the `test` script in your `package.json` to include 
 
 ## mock ESM imports inside unit tests
 
-Mocking is simple and done on a per-unit basis. Each unit in your test file can be mocked differently. The syntax is as follows:
+Mocking is done on a per-unit basis. Each unit in your test can be mocked differently. The syntax is as follows:
 ```javascript
 const targetModuleExports = await esmock(
   './to/module.js', // path to target module being tested
