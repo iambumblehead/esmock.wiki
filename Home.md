@@ -25,58 +25,62 @@ After `esmock` is installed, update your package.json's `test` script to use --l
 
 Mocking is done on a per-unit basis. Each unit in your test can be mocked differently. The syntax is as follows:
 ```javascript
-await esmock(
+const simulatedModule = await esmock(
   './to/module.js', // path to target module being tested
-  { ...childmocks }, // mock definitions imported by target module
-  { ...globalmocks }) // mock definitions imported everywhere
+  { ...childmocks }, // mock definitions directly imported by simulatedModule
+  { ...globalmocks }) // mock definitions imported anywhere in simulatedModule import tree
+
+// if it can safely do so, esmock returns a "default" export as the simulatedModule
+const defaultExport = await esmock(
+  '../to/module.js',
+  childmocks,
+  globalmocks)
+
+// esmock tries to define "named" and "default" exports on the simulatedModule
+const { default: defaultExport, namedExport } = await esmock(
+  '../to/module.js',
+  childMocks,
+  globalMocks)
 ```
 
-- **`targetModuleExports`**: Anything the `targetModule` exports.
-- **`childMocks`**: **_Optional_** Modules imported into `targetModule` that you want to mock.
-- **`globalMocks`**: **_Optional_** Modules that you always want to mock, even if they're not directly imported by `targetModule`.
-
-The `targetModuleExports` is the default export, or it can be destructured to retrieve named exports.
+Define `childmocks` and `globalmocks` in the same way,
 ```javascript
-const defaultExport = // Grabbing the default export
-   await esmock('../src/my-module.js', childMocks, globalMocks)
-const { default: defaultExport, namedExport } = // Grabbing both default and named
-   await esmock('../src/my-module.js', childMocks, globalMocks)
-```
+const mocks = {
+  // define mock definitions for a package
+  eslint : { ESLint : cfg => cfg },
 
-The `*mocks` parameters follow the below syntax:
-```javascript
-childMocks | globalMocks = {
-  'core-module-name': {
-    default: __mock_value__,
-    namedExport: __mock_value__
+  // define mock definitions for a core module
+  fs : { readFileSync : () => 'returns this globally'; },
+
+  // define mock definitions for a local file
+  '../src/main.js' : { start: 'go' },
+
+  // define mock definitions with default and named exports
+  '../src/hello.js': {
+    default: () => 'world',
+    exportedFunction: () => 'foo'
   },
-  'npm-package-name': {
-    default: __mock_value__,
-    namedExport: __mock_value__
-  },
-  '../relative/path/to/imported/file.js': {
-    default: __mock_value__,
-    namedExport: __mock_value__
-  }
+
+  // define mock definitions with short-hand default exports
+  '../src/init.js' : () => 'init'
+  // for some modules, esmock is unable to apply the short style
 }
 ```
-Where `__mock_value__` could be a `string`, `function`, `class`, or anything else, depending on the module/file you're importing in your target.
 
-## Example mocking
 
-Here's an example, mocking a named module, as well as a local JS file. In this example, we're testing `./src/main.js` and mocking the modules and files it imports.
+## A Little Mocking Example
 
-_./src/main.js_
+This example mocks a named module and a local js file. This example tests "./src/main.js" and mocks the modules it imports.
+
+_/src/main.js_
 ```javascript
 import serializer from 'serializepkg';
 import someDefaultExport from './someModule.js';
 
-export default () => {
-  return serializer(someDefaultExport());
-}
+export default () => serializer(someDefaultExport())
 ```
 
-_./tests/main.js_
+_/tests/main.js_
 ```javascript
 test('should mock modules and local files at same time', async t => {
   const main = await esmock('../src/main.js', {
@@ -94,34 +98,35 @@ test('should mock modules and local files at same time', async t => {
 });
 ```
 
-## Example mocking await import
+## An Example Using Await Import
 
-Before `esmock` returns a module, by default it deletes mocked definitions for that module. When mocking 'await import',  use `esmock.p( ... )` rather than `esmock( ... )` so that mocked definitions won't be deleted and async imports may use them during test runtime after the module is returned.
+When mocking modules loaded with `await import`, use `esmock.p(...)` rather than `esmock(...)`. When `esmock.p` is used, `esmock` saves mock definitions and they can be used later, when a module is loaded with `await import`. 
 
 For example, let's test a file using `await import('eslint')`,
 
-_usesAwaitImport.mjs_
+_loadConfig.js_
 ``` javascript
-export default async function usesAwaitImport (config) {
+export default async function loadConfig (config) {
   const eslint = await import('eslint');
 
   return new eslint.ESLint(config);
 };
 ```
 
-Use `esmock.p()` to load that file. Many unit-test frameworks end the process or thread holding each test, freeing important parts from memory and you might not need to call purge as demonstrated below,
+Use `esmock.p()` to load the file.
 ``` javascript
-test('should mock module using inline async import`', async t => {
-  const usesAwaitImport = await esmock.p('./local/usesAwaitImport.mjs', {
+test('should mock module using `async import`', async t => {
+  const loadConfig = await esmock.p('./loadConfig.js', {
     eslint : { ESLint : o => o }
   });
 
-  t.is(await usesAwaitImport('config'), 'config');
+  t.is(await loadConfig('config'), 'config');
 
-  esmock.purge(usesAwaitImport); // esmock.purge clears the cache
+  // the test runner ends each test process to free memory
+  // you probably don't need to call purge, demonstrated below,
+  esmock.purge(loadConfig);
 });
 ```
-
 
 ## Credit
 
