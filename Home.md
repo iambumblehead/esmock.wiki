@@ -6,7 +6,7 @@
 $ npm install --save-dev esmock
 ```
 
-After `esmock` is installed, update your package.json's `test` script to use --loader=esmock. `esmock` must be used with node's experimental --loader
+After `esmock` is installed, update your package.json "test" script to use `--loader=esmock`
 ```json
 {
   "name": "give-esmock-a-star",
