@@ -24,7 +24,7 @@ After `esmock` is installed, update your package.json "test" script to use `--lo
 }
 ```
 
-## Mock ESM imports inside unit tests
+## Calling esmock to load mocked import definitions
 
 Mocking is done on a per-unit basis. Each unit in your test can be mocked differently. The syntax is as follows:
 ```javascript
