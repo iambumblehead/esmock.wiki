@@ -25,11 +25,10 @@ After `esmock` is installed, update your package.json's `test` script to use --l
 
 Mocking is done on a per-unit basis. Each unit in your test can be mocked differently. The syntax is as follows:
 ```javascript
-const targetModuleExports = await esmock(
+await esmock(
   './to/module.js', // path to target module being tested
   { ...childmocks }, // mock definitions imported by target module
-  { ...globalmocks } // mock definitions imported everywhere
-);
+  { ...globalmocks }) // mock definitions imported everywhere
 ```
 
 - **`targetModuleExports`**: Anything the `targetModule` exports.
