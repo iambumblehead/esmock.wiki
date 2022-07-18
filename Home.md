@@ -6,14 +6,17 @@
 $ npm install --save-dev esmock
 ```
 
-Install `esmock` and update the `test` script in your `package.json` to include --loader=esmock. `esmock` must be used with node's experimental --loader
+After `esmock` is installed, update your package.json's `test` script to use --loader=esmock. `esmock` must be used with node's experimental --loader
 ```json
 {
+  "name": "give-esmock-a-star",
   "type": "module",
   "scripts": {
-    "test-uvu": "node --loader=esmock ./node_modules/uvu/bin.js ./spec",
-    "test-ava": "ava --node-arguments=\"--loader=esmock\"",
-    "test-mocha": "mocha --loader=esmock --no-warnings"
+    "test": "node --loader=esmock --test",
+    "test-tap": "NODE_OPTIONS=--loader=esmock tap",
+    "test-uvu": "NODE_OPTIONS=--loader=esmock uvu spec",
+    "test-ava": "NODE_OPTIONS=--loader=esmock ava",
+    "test-mocha": "mocha --loader=esmock"
   }
 }
 ```
