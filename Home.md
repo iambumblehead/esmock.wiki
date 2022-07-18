@@ -42,16 +42,10 @@ const simulated = await esmock(
   { ...globalmocks }) // mock definitions imported anywhere in the simulated module
 
 // esmock tries to return a default export as the simulated result
-const defaultExport = await esmock(
-  '../to/module.js',
-  childmocks,
-  globalmocks)
+const defaultExport = simulated;
 
 // esmock also tries to define a result with "named" and "default" exports
-const { default: defaultExport, namedExport } = await esmock(
-  '../to/module.js',
-  childMocks,
-  globalMocks)
+const { default: defaultExport, namedExport } = simulated;
 
 // the definition returned by esmock will depend on the source module
 ```
