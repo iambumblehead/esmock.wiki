@@ -104,11 +104,9 @@ test('should mock modules and local files', async t => {
 });
 ```
 
-## An Example Using Await Import
+## A Lazy Example
 
-When mocking modules loaded with `await import`, use `esmock.p(...)` rather than `esmock(...)`. When `esmock.p` is used, `esmock` saves mock definitions and they can be used later, when a module is loaded with `await import`. 
-
-For example, let's test a file using `await import('eslint')`,
+Use `esmock.p(...)` to mock `await import`'d modules. When `esmock.p` is used, mock definitions are saved and returned later, when a module is imported dynamically. For example, let's use `esmock.p()` to test another file using `await import('eslint')`,
 
 _loadConfig.js_
 ``` javascript
@@ -119,7 +117,7 @@ export default async function loadConfig (config) {
 };
 ```
 
-Use `esmock.p()` to load the file.
+_loadConfig.test.js_
 ``` javascript
 test('should mock module using `async import`', async t => {
   const loadConfig = await esmock.p('./loadConfig.js', {
