@@ -34,7 +34,7 @@ After `esmock` is installed, update your package.json "test" script to use `--lo
 
 ## How to Call
 
-`esmock` returns a "simulatedModule" composed from a source module and any mock definitions provided. The syntax is as follows:
+`esmock` returns a "simulated" module composed from a source module and provided mock definitions, with syntax as follows:
 ```javascript
 const simulatedModule = await esmock(
   './to/module.js', // filepath to source module being tested
