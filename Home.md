@@ -36,18 +36,18 @@ After `esmock` is installed, update your package.json "test" script to use `--lo
 
 `esmock` returns a "simulated" module composed of a source module and mock definitions, with syntax as follows:
 ```javascript
-const simulatedModule = await esmock(
-  './to/module.js', // filepath to source module being tested
-  { ...childmocks }, // mock definitions imported by simulatedModule, directly
-  { ...globalmocks }) // mock definitions imported anywhere inside simulatedModule
+const simulated = await esmock(
+  './to/module.js', // filepath to the source module being simulated
+  { ...childmocks }, // mock definitions imported by the simulated module, directly
+  { ...globalmocks }) // mock definitions imported anywhere in the simulated module
 
-// esmock first tries to return a default export as the simulatedModule
+// esmock tries to return a default export as the simulated result
 const defaultExport = await esmock(
   '../to/module.js',
   childmocks,
   globalmocks)
 
-// esmock also tries to define a simulatedModule with "named" and "default" exports
+// esmock also tries to define a result with "named" and "default" exports
 const { default: defaultExport, namedExport } = await esmock(
   '../to/module.js',
   childMocks,
