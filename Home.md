@@ -25,7 +25,7 @@ After `esmock` is installed, update your package.json "test" script to use `--lo
 ```
 
 
-## How to Call esmock
+## How to Call
 
 `esmock` returns a "simulatedModule" composed from a source module and any mock definitions provided. The syntax is as follows:
 ```javascript
