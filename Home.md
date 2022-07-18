@@ -3,7 +3,7 @@
 **esmock** provides native ESM import mocking on a per-unit basis.
 
 
-## Install
+## How to Install
 
 ```shell
 $ npm install --save-dev esmock
@@ -24,29 +24,32 @@ After `esmock` is installed, update your package.json "test" script to use `--lo
 }
 ```
 
-## Calling esmock to load mocked import definitions
 
-Mocking is done on a per-unit basis. Each unit in your test can be mocked differently. The syntax is as follows:
+## How to Call esmock
+
+`esmock` returns a "simulatedModule" composed from a source module and any mock definitions provided. The syntax is as follows:
 ```javascript
 const simulatedModule = await esmock(
-  './to/module.js', // path to target module being tested
-  { ...childmocks }, // mock definitions directly imported by simulatedModule
-  { ...globalmocks }) // mock definitions imported anywhere in simulatedModule import tree
+  './to/module.js', // filepath to source module being tested
+  { ...childmocks }, // mock definitions imported by simulatedModule, directly
+  { ...globalmocks }) // mock definitions imported anywhere inside simulatedModule
 
-// if it can safely do so, esmock returns a "default" export as the simulatedModule
+// esmock first tries to return a default export as the simulatedModule
 const defaultExport = await esmock(
   '../to/module.js',
   childmocks,
   globalmocks)
 
-// esmock tries to define "named" and "default" exports on the simulatedModule
+// esmock also tries to define a simulatedModule with "named" and "default" exports
 const { default: defaultExport, namedExport } = await esmock(
   '../to/module.js',
   childMocks,
   globalMocks)
+
+// the definition returned by esmock will depend on the source module
 ```
 
-Define `childmocks` and `globalmocks` in the same way,
+The "mock" definitions passed to `esmock` are defined in the following way,
 ```javascript
 const mocks = {
   // define mock definitions for a package
@@ -71,9 +74,9 @@ const mocks = {
 ```
 
 
-## A Little Mocking Example
+## A Little Example
 
-This example mocks a named module and a local js file. This example tests "./src/main.js" and mocks the modules it imports.
+This example mocks a package and a local file imported by "./src/main.js",
 
 _/src/main.js_
 ```javascript
@@ -85,7 +88,7 @@ export default () => serializer(someDefaultExport())
 
 _/tests/main.js_
 ```javascript
-test('should mock modules and local files at same time', async t => {
+test('should mock modules and local files', async t => {
   const main = await esmock('../src/main.js', {
     serializepkg: {
       default: obj => JSON.stringify(obj)
