@@ -1,6 +1,6 @@
 **esmock** provides native ESM import mocking on a per-unit basis.
 
-## install
+## Install
 
 ```shell
 $ npm install --save-dev esmock
@@ -21,7 +21,7 @@ After `esmock` is installed, update your package.json's `test` script to use --l
 }
 ```
 
-## mock ESM imports inside unit tests
+## Mock ESM imports inside unit tests
 
 Mocking is done on a per-unit basis. Each unit in your test can be mocked differently. The syntax is as follows:
 ```javascript
@@ -63,7 +63,7 @@ childMocks | globalMocks = {
 ```
 Where `__mock_value__` could be a `string`, `function`, `class`, or anything else, depending on the module/file you're importing in your target.
 
-## example mocking
+## Example mocking
 
 Here's an example, mocking a named module, as well as a local JS file. In this example, we're testing `./src/main.js` and mocking the modules and files it imports.
 
@@ -95,7 +95,7 @@ test('should mock modules and local files at same time', async t => {
 });
 ```
 
-## example mocking await import
+## Example mocking await import
 
 Before `esmock` returns a module, by default it deletes mocked definitions for that module. When mocking 'await import',  use `esmock.p( ... )` rather than `esmock( ... )` so that mocked definitions won't be deleted and async imports may use them during test runtime after the module is returned.
 
@@ -124,6 +124,6 @@ test('should mock module using inline async import`', async t => {
 ```
 
 
-## credit
+## Credit
 
 Credit to [Gil Tayar](https://github.com/giltayar) for showing a way to mock modules in his [blog post here.](https://dev.to/giltayar/mock-all-you-want-supporting-es-modules-in-the-testdouble-js-mocking-library-3gh1)
