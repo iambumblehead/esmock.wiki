@@ -1,6 +1,6 @@
 **esmock** provides native ESM import mocking on a per-unit basis.
 
-## Install
+### Install
 
 ```shell
 $ npm install --save-dev esmock
