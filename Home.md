@@ -138,7 +138,7 @@ test('should mock module using `async import`', async t => {
 
 _pending_ esmock can be chained with [ts-node/esm][11] to mock typescript files. See [the examples here.][12]
 
-Typescript-support is a recent thing that comes with [chained loader calls, added in node v18.6.0.][10]
+Typescript-support is a recent thing that comes with chained loader calls, [added in node v18.6.0.][10]
 
 [10]: https://github.com/nodejs/node/releases/tag/v18.6.0
 [11]: https://github.com/TypeStrong/ts-node#node-flags-and-other-tools
