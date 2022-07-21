@@ -153,7 +153,7 @@ Typescript-support is a recent thing that comes with chained loader calls, [adde
 [20]: https://github.com/iambumblehead/esmock/pull/68#issuecomment-1191884521
 
 
-## Problems, exporting
+## Problems, edge cases
 
 Some definitions appear in un-expected ways, Consider these,
 ```diff
@@ -176,8 +176,8 @@ const module2 = await esmock('./module2.js', {
 +  default: { namedValue: 'mock123' }
 })
 
-const functionWithProperty = () => {}
-functionWithProperty.namedValue = 'mock123'
++const functionWithProperty = () => {}
++functionWithProperty.namedValue = 'mock123'
 const module3 = await esmock('./module3.js', {
 -  namedValue: 'mock123'
 +  default: functionWithProperty
