@@ -155,7 +155,7 @@ Typescript-support is a recent thing that comes with chained loader calls, [adde
 
 ## Problems, exporting
 
-`esmock` might return definitions in un-expected ways, Consider these,
+Some definitions appear in un-expected ways, Consider these,
 ```diff
 -const module1 = await esmock('./module1.js')
 +const { default: module1 } = await esmock('./module1.js')
@@ -164,7 +164,7 @@ Typescript-support is a recent thing that comes with chained loader calls, [adde
 +const module2 = (await esmock('./module2.js')).default
 ```
 
-`esmock` may also mock definitions in un-expected ways. Consider these,
+Some definitions need to be mocked in un-expected ways. Consider these,
 ```diff
 const module1 = await esmock('./module1.js', {
 -  () => 'the exported default value'
