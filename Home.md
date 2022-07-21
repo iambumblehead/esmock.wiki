@@ -144,6 +144,50 @@ Typescript-support is a recent thing that comes with chained loader calls, [adde
 [11]: https://github.com/TypeStrong/ts-node#node-flags-and-other-tools
 [12]: https://github.com/iambumblehead/esmock/tree/master/spec
 
+
+## Problems, node-v16.13.0
+
+[When typescript support was added,][20] esmock began failing in some releases of v16, such as node v16.13.0. **Use the latest minor version of node v12, v14, v16 or v18 with `esmock`,** because those are used in the `esmock` unit-test pipeline.
+
+
+[20]: https://github.com/nodejs/node/releases/tag/v18.6.0
+
+
+## Problems, exporting
+
+`esmock` might return definitions in un-expected ways, due to different ways export is used. Consider these changes,
+```diff
+-const module1 = await esmock('./module1.js')
++const { default: module1 } = await esmock('./module1.js')
+
+-const module2 = await esmock('./module2.js')
++const module2 = (await esmock('./module2.js')).default
+```
+
+`esmock` may also mock definitions in un-expected ways. Consider these changes,
+```diff
+const module1 = await esmock('./module1.js', {
++  () => 'the exported default value'
+-  default: () => 'the exported default value'
+})
+
+const module2 = await esmock('./module2.js', {
++  namedValue: 'mock123'
+-  default: { namedValue: 'mock123' }
+})
+
+const functionWithProperty = () => {}
+functionWithProperty.namedValue = 'mock123'
+const module3 = await esmock('./module3.js', {
++  namedValue: 'mock123'
+-  default: functionWithProperty
+})
+```
+
+
+
+
+
 ## Credit
 
 Credit to [Gil Tayar](https://github.com/giltayar) for showing a way to mock modules in his [blog post here.](https://dev.to/giltayar/mock-all-you-want-supporting-es-modules-in-the-testdouble-js-mocking-library-3gh1)
