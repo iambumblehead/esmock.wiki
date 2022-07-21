@@ -167,20 +167,20 @@ Typescript-support is a recent thing that comes with chained loader calls, [adde
 `esmock` may also mock definitions in un-expected ways. Consider these,
 ```diff
 const module1 = await esmock('./module1.js', {
-+  () => 'the exported default value'
--  default: () => 'the exported default value'
+-  () => 'the exported default value'
++  default: () => 'the exported default value'
 })
 
 const module2 = await esmock('./module2.js', {
-+  namedValue: 'mock123'
--  default: { namedValue: 'mock123' }
+-  namedValue: 'mock123'
++  default: { namedValue: 'mock123' }
 })
 
 const functionWithProperty = () => {}
 functionWithProperty.namedValue = 'mock123'
 const module3 = await esmock('./module3.js', {
-+  namedValue: 'mock123'
--  default: functionWithProperty
+-  namedValue: 'mock123'
++  default: functionWithProperty
 })
 ```
 
