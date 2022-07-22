@@ -38,9 +38,9 @@ After `esmock` is installed, update your package.json "test" script to use `--lo
 `esmock` returns a "simulated" module composed of a source module and mock definitions, with syntax as follows:
 ```javascript
 const simulated = await esmock(
-  './to/module.js', // filepath to the source module being simulated
-  { ...childmocks }, // mock definitions imported by the simulated module, directly
-  { ...globalmocks }) // mock definitions imported anywhere in the simulated module
+  './to/module.js', // filepath to the source module being tested
+  { ...childmocks }, // mock definitions imported by the sim module, directly
+  { ...globalmocks }) // mock definitions imported anywhere in the sim module
 
 // esmock tries to return a default export as the simulated result
 const defaultExport = simulated;
@@ -108,7 +108,7 @@ test('should mock modules and local files', async t => {
 
 ## A Lazy Example
 
-Use `esmock.p(...)` to mock `await import`'d modules. When `esmock.p` is used, mock definitions are saved and returned later, when a module is imported dynamically. For example, let's use `esmock.p()` to test another file using `await import('eslint')`,
+Use `esmock.p(...)` to mock `await import`'d modules. When `esmock.p` is used, mock definitions are saved and returned later, when a module is imported dynamically. For example, let's use `esmock.p()` to test a different file that calls `await import('eslint')`,
 
 _loadConfig.js_
 ``` javascript
