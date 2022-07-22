@@ -142,7 +142,7 @@ Typescript-support is a recent thing that comes with chained loader calls, [adde
 
 [10]: https://github.com/nodejs/node/releases/tag/v18.6.0
 [11]: https://github.com/TypeStrong/ts-node#node-flags-and-other-tools
-[12]: https://github.com/iambumblehead/esmock/tree/master/spec
+[12]: https://github.com/iambumblehead/esmock/tree/master/tests
 
 
 ## Problems, node-v16.13.0
@@ -155,32 +155,35 @@ Typescript-support is a recent thing that comes with chained loader calls, [adde
 
 ## Problems, edge cases
 
-Some definitions appear in un-expected ways, Consider these,
-```diff
--const module1 = await esmock('./module1.js')
-+const { default: module1 } = await esmock('./module1.js')
-
--const module2 = await esmock('./module2.js')
-+const module2 = (await esmock('./module2.js')).default
+Sometimes, when a module uses a complex export definition, `esmock` will not return the "default" value automatically. This is normal and sometimes necessary. Consider these different definitions returned by `esmock`,
+```javascript
+const module1 = await esmock('./module1.js')
+const { default: module2 } = await esmock('./module2.js')
+const module3 = (await esmock('./module3.js')).default
 ```
 
-Some definitions need to be mocked in un-expected ways. Consider these,
-```diff
+Sometimes, mock definitions need to be constructed in different ways. Consider these mock definitions,
+```javascript
 const module1 = await esmock('./module1.js', {
--  () => 'the exported default value'
-+  default: () => 'the exported default value'
+  packageone: () => 'the exported default value'
 })
 
 const module2 = await esmock('./module2.js', {
--  namedValue: 'mock123'
-+  default: { namedValue: 'mock123' }
+  packagetwo: { default: () => 'the exported default value' }
 })
 
-+const functionWithProperty = () => {}
-+functionWithProperty.namedValue = 'mock123'
 const module3 = await esmock('./module3.js', {
--  namedValue: 'mock123'
-+  default: functionWithProperty
+  packagethree: { namedValue: 'mock123' }
+})
+
+const module4 = await esmock('./module4.js', {
+  packagefour: { default: { namedValue: 'mock123' } }
+})
+
+const functionWithProperty = () => {}
+functionWithProperty.namedValue = 'mock123'
+const module5 = await esmock('./module5.js', {
+  packagefive: { default: functionWithProperty }
 })
 ```
 
