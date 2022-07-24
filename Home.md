@@ -135,7 +135,7 @@ test('should mock module using `async import`', async t => {
 });
 ```
 
-## Typescript, ts-node and tsm
+## Typescript
 
 `esmock` can be chained with [ts-node/esm][11] or [tsm][13] to mock typescript files. See [the examples here.][12]
 
