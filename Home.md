@@ -149,7 +149,7 @@ Typescript-support is a recent thing that comes with chained loader calls, [adde
 
 ## Problems, node-v16.13.0
 
-[When typescript support was added,][20] esmock began failing in some releases of v16, such as node v16.13.0. **Use the LATEST MINOR VERSION of node v12, v14, v16 or v18 with `esmock`,** because those are used in the `esmock` unit-test pipeline.
+[When typescript support was added,][20] esmock began failing in some releases of v16, such as node v16.13.0. Solution: use the latest minor version of node v12-v18 with `esmock`.** Those versions are used in the `esmock` unit-test pipeline.
 
 
 [20]: https://github.com/iambumblehead/esmock/pull/68#issuecomment-1191884521
