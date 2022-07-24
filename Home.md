@@ -27,6 +27,7 @@ After `esmock` is installed, update your package.json "test" script to use `--lo
     "test-uvu": "NODE_OPTIONS=--loader=esmock uvu spec",
     "test-ava": "NODE_OPTIONS=--loader=esmock ava",
     "test-mocha": "mocha --loader=esmock",
+    "test-tsm": "node --loader=tsm --loader=esmock --test *ts",
     "test-ts": "node --loader=ts-node/esm --loader=esmock --test *ts"
   }
 }
@@ -136,13 +137,14 @@ test('should mock module using `async import`', async t => {
 
 ## Typescript
 
-`esmock` can be chained with [ts-node/esm][11] to mock typescript files. See [the examples here.][12]
+`esmock` can be chained with [ts-node/esm][11] or [tsm][13] to mock typescript files. See [the examples here.][12]
 
 Typescript-support is a recent thing that comes with chained loader calls, [added in node v18.6.0.][10]
 
 [10]: https://github.com/nodejs/node/releases/tag/v18.6.0
 [11]: https://github.com/TypeStrong/ts-node#node-flags-and-other-tools
 [12]: https://github.com/iambumblehead/esmock/tree/master/tests
+[13]: https://www.npmjs.com/package/tsm
 
 
 ## Problems, node-v16.13.0
