@@ -153,6 +153,16 @@ Typescript-support is a recent thing that comes with chained loader calls, [adde
 [20]: https://github.com/iambumblehead/esmock/pull/68#issuecomment-1191884521
 
 
+## Problems, jest
+
+jest is a popular test runner [that inhibits][30] the use of --loader tools. It bypasses node's runtime and loads everything into a scripted runtime instead. It is not usable with esmock and other --loader-based tools. jest cannot be called or configured in a special way that will prevent this limitation.
+
+Will jest be usable with esmock in the future? Probably not.
+ 
+
+[30]: https://github.com/facebook/jest/issues/11786#issuecomment-907136701
+
+
 ## Problems, edge cases
 
 Sometimes, when a module uses a complex export definition, `esmock` will not return the "default" value automatically. This is normal and sometimes necessary. Consider these different definitions returned by `esmock`,
@@ -186,9 +196,6 @@ const module5 = await esmock('./module5.js', {
   packagefive: { default: functionWithProperty }
 })
 ```
-
-
-
 
 
 ## Credit
