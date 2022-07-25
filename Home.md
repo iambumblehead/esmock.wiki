@@ -153,15 +153,6 @@ Typescript-support is a recent thing that comes with chained loader calls, [adde
 
 
 [20]: https://github.com/iambumblehead/esmock/pull/68#issuecomment-1191884521
-
-
-## Problems, jest
-
-jest is a popular test runner [that inhibits][30] the use of --loader tools. It bypasses node's runtime and loads everything into a scripted runtime instead. It is not usable with esmock and other --loader-based tools. jest cannot be called or configured in a special way that prevents this limitation.
-
-Will jest be usable with esmock in the future? Probably not. Is it possible to write a jest plugin that allows unit-test mocking? _Probably._ Someone familiar with jest's internal workings will have a better chance of success.
-
-
 [30]: https://github.com/facebook/jest/issues/11786#issuecomment-907136701
 
 
