@@ -135,6 +135,33 @@ test('should mock module using `async import`', async t => {
 })
 ```
 
+## A Partial Example
+
+Use `esmock.px(...)` to get a "partial mock" that merges the mock definitions into the original definition, allowing the original defintions to imported and used inside the mocked space.
+
+```js
+test('should suppport partial mocks', async () => {
+  const pathWrap = await esmock('../src/pathWrap.js', {
+    path: { dirname: () => '/path/to/file' }
+  })
+
+  // an error, because path.basename was not defined
+  await assert.rejects(async () => pathWrap.basename('/dog.png'), {
+    name: 'TypeError',
+    message: 'path.basename is not a function'
+  })
+
+  // use esmock.px to create a "partial mock"
+  const pathWrapPartial = await esmock.px('../src/pathWrap.js', {
+    path: { dirname: () => '/home/' }
+  })
+
+  // no error, because "core" path.basename was merged into the mock
+  assert.deepEqual(pathWrapPartial.basename('/dog.png'), 'dog.png')
+  assert.deepEqual(pathWrapPartial.dirname(), '/home/')
+})
+```
+
 ## Typescript
 
 `esmock` can be chained with [ts-node/esm][11] or [tsm][13] to mock typescript files. See [the examples here.][12]
@@ -147,14 +174,20 @@ Typescript-support is a recent thing that comes with chained loader calls, [adde
 [13]: https://www.npmjs.com/package/tsm
 
 
-## Problems, node-v16.13.0
+## Problems, module resolution
 
-[When typescript support was added,][20] esmock began failing in some releases of v16, such as node v16.13.0. Solution: use the latest minor version of node v12-v18 with `esmock`.** Those versions are used in the `esmock` unit-test pipeline.
+**`esmock` is unable to mock some modules.** This is an area that is improving and if you encounter a module that isn't mocked, feel free to report that and, if possible, submit a demonstration PR with a failing test case.
+
+ESM export definitions use a [complex design language][32] that is difficult to [parse and intepret.][31] Because of this, it is easier to add support for different export patterns one at a time, as issues come up.
+
+`esmock` will resolve target modules using "conservative" export rules, for example, a single `{ exports: { import: './main.js' } }`. More complicated patterns may yet be un-supported.
+
 
 
 [20]: https://github.com/iambumblehead/esmock/pull/68#issuecomment-1191884521
 [30]: https://github.com/facebook/jest/issues/11786#issuecomment-907136701
-
+[31]: https://nodejs.org/api/esm.html#resolver-algorithm-specification
+[32]: https://nodejs.org/api/packages.html#package-entry-points
 
 ## Problems, edge cases
 
@@ -167,26 +200,15 @@ const module3 = (await esmock('./module3.js')).default
 
 Sometimes, mock definitions need to be constructed in different ways. Consider these mock definitions,
 ```javascript
-const module1 = await esmock('./module1.js', {
-  packageone: () => 'the exported default value'
-})
-
-const module2 = await esmock('./module2.js', {
-  packagetwo: { default: () => 'the exported default value' }
-})
-
-const module3 = await esmock('./module3.js', {
-  packagethree: { namedValue: 'mock123' }
-})
-
-const module4 = await esmock('./module4.js', {
-  packagefour: { default: { namedValue: 'mock123' } }
-})
-
 const functionWithProperty = () => {}
 functionWithProperty.namedValue = 'mock123'
-const module5 = await esmock('./module5.js', {
-  packagefive: { default: functionWithProperty }
+
+const mocked = await esmock('./mymodule.js', {
+  package1: () => 'the exported default value',
+  package2: { default: () => 'the exported default value' },
+  package3: { namedValue: 'mock123' },
+  package4: { default: { namedValue: 'mock123' } },
+  package5: { default: functionWithProperty }
 })
 ```
 
