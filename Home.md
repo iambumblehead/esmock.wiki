@@ -178,7 +178,7 @@ Typescript-support is a recent thing that comes with chained loader calls, [adde
 
 **`esmock` is unable to mock some modules.** This is an area that is improving and if you encounter a module that isn't mocked, feel free to report that and, if possible, submit a demonstration PR with a failing test case.
 
-ESM export definitions use a [complex design language][32] that is difficult to [parse and intepret.][31] Because of this, it is easier to add support for different export patterns one at a time, as issues come up.
+ESM export definitions use a [complex design language][32] that is difficult to [parse and interpret.][31] Because of this, it is easier to add support for different export patterns one at a time, as issues come up. The nodejs runtime pwill soon provide a host function][33] to resolve the url for any imported module.
 
 `esmock` will resolve target modules using "conservative" export rules, for example, a single `{ exports: { import: './main.js' } }`. More complicated patterns may yet be un-supported.
 
@@ -188,6 +188,8 @@ ESM export definitions use a [complex design language][32] that is difficult to 
 [30]: https://github.com/facebook/jest/issues/11786#issuecomment-907136701
 [31]: https://nodejs.org/api/esm.html#resolver-algorithm-specification
 [32]: https://nodejs.org/api/packages.html#package-entry-points
+[33]: https://nodejs.org/api/esm.html#importmetaresolvespecifier-parent
+
 
 ## Problems, edge cases
 
