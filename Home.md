@@ -137,7 +137,7 @@ test('should mock module using `async import`', async t => {
 
 ## A Partial Example
 
-Use `esmock.px(...)` to get a "partial mock" that merges the mock definitions into the original definition, allowing the original defintions to imported and used inside the mocked space.
+Use `esmock.px(...)` to get a "partial mock" that merges the mock definitions into the original definition, allowing the original definitions to be imported and used inside the mocked space.
 
 ```js
 test('should suppport partial mocks', async () => {
