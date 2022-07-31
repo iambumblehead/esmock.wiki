@@ -56,13 +56,13 @@ The "mock" definitions passed to `esmock` are defined in the following way,
 ```javascript
 const mocks = {
   // define mock definitions for a package
-  eslint : { ESLint : cfg => cfg },
+  eslint: { ESLint: cfg => cfg },
 
   // define mock definitions for a core module
-  fs : { readFileSync : () => 'returns this globally'; },
+  fs: { readFileSync: () => 'returns this globally' },
 
   // define mock definitions for a local file
-  '../src/main.js' : { start: 'go' },
+  '../src/main.js': { start: 'go' },
 
   // define mock definitions with default and named exports
   '../src/hello.js': {
@@ -71,7 +71,7 @@ const mocks = {
   },
 
   // define mock definitions with short-hand default exports
-  '../src/init.js' : () => 'init'
+  '../src/init.js': () => 'init'
   // for some modules, esmock is unable to apply the short style
 }
 ```
@@ -83,8 +83,8 @@ This example mocks a package and a local file imported by "./src/main.js",
 
 _/src/main.js_
 ```javascript
-import serializer from 'serializepkg';
-import someDefaultExport from './someModule.js';
+import serializer from 'serializepkg'
+import someDefaultExport from './someModule.js'
 
 export default () => serializer(someDefaultExport())
 ```
@@ -99,12 +99,12 @@ test('should mock modules and local files', async t => {
     '../src/someModule.js' : {
       default: () => ({ foo: 'bar' })
     }
-  });
+  })
 
   // Because `serializepkg` is mocked as a function calling JSON.stringify()
   // and `someDefaultExport` is mocked as a function returning { foo: 'bar' }
-  t.is(main(), JSON.stringify({ foo: 'bar' }));
-});
+  t.is(main(), JSON.stringify({ foo: 'bar' }))
+})
 ```
 
 ## A Lazy Example
@@ -114,25 +114,25 @@ Use `esmock.p(...)` to mock `await import`'d modules. When `esmock.p` is used, m
 _loadConfig.js_
 ``` javascript
 export default async function loadConfig (config) {
-  const eslint = await import('eslint');
+  const eslint = await import('eslint')
 
-  return new eslint.ESLint(config);
-};
+  return new eslint.ESLint(config)
+}
 ```
 
 _loadConfig.test.js_
 ``` javascript
 test('should mock module using `async import`', async t => {
   const loadConfig = await esmock.p('./loadConfig.js', {
-    eslint : { ESLint : o => o }
-  });
+    eslint: { ESLint: o => o }
+  })
 
-  t.is(await loadConfig('config'), 'config');
+  t.is(await loadConfig('config'), 'config')
 
   // the test runner ends each test process to free memory
   // you probably don't need to call purge, demonstrated below,
-  esmock.purge(loadConfig);
-});
+  esmock.purge(loadConfig)
+})
 ```
 
 ## Typescript
