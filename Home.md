@@ -201,14 +201,14 @@ If `import-meta-resolve` were smaller there would be no issue using it. The curr
 
 ## Problems, edge cases
 
-Sometimes, when a module uses a complex export definition, `esmock` must return something like `{ default }` rather than `default`. This is normal and sometimes necessary. Consider these different definitions returned by `esmock`,
+Sometimes, when a module uses a complex export definition, `esmock` must return `{ default }` rather than `default`. This is normal and sometimes necessary. Consider these different definitions returned by `esmock`,
 ```javascript
 const module1 = await esmock('./module1.js')
 const { default: module2 } = await esmock('./module2.js')
 const module3 = (await esmock('./module3.js')).default
 ```
 
-Sometimes, mock definitions need to be constructed in different ways. Consider these mock definitions,
+Similarly, some mock definitions must define default explicitly as `{ default }`. Consider these mock definitions,
 ```javascript
 const functionWithProperty = () => {}
 functionWithProperty.namedValue = 'mock123'
