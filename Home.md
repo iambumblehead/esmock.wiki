@@ -201,7 +201,7 @@ If `import-meta-resolve` were smaller there would be no issue using it. The curr
 
 ## Problems, edge cases
 
-Sometimes, when a module uses a complex export definition, `esmock` will not return the "default" value automatically. This is normal and sometimes necessary. Consider these different definitions returned by `esmock`,
+Sometimes, when a module uses a complex export definition, `esmock` must return something like `{ default }` rather than `default`. This is normal and sometimes necessary. Consider these different definitions returned by `esmock`,
 ```javascript
 const module1 = await esmock('./module1.js')
 const { default: module2 } = await esmock('./module2.js')
