@@ -174,31 +174,6 @@ Typescript-support is a recent thing that comes with chained loader calls, [adde
 [13]: https://www.npmjs.com/package/tsm
 
 
-## Problems, module resolution
-
-**`esmock` is unable to mock some file-based modules.** This is an area that is improving and if you encounter a module that isn't mocked, feel free to report that and, if possible, submit a demonstration PR with a failing test case.
-
-`esmock` will resolve "conservative" export rules, for example, a single `{ exports: { import: './main.js' } }`. More complicated patterns may yet be un-supported, for example ["#" sign subpath-patterns][38] are still un-supported `{ imports: { '#main': './main.js' } }`.
-
-The plan is to update `esmock` with support for the [import-meta-resolve package,][35] an industrial strength ESM resolver, while continuing to update [the current resolver.][39] Additionally, the nodejs runtime [may one day provide a host function][33] that resolves all modules for `esmock`. [The resolver currently used][39] by `esmock` fails to resolve some export expressions, but [is only ~5.12kB][36] compared to [import-meta-resolve's ~182kB size.][37] Also, the current resolver will locate paths using non-standard extensions, such as ".tsx".
-
-If `import-meta-resolve` were smaller there would be no issue using it. The current resolver, with a few improvements, could be good enough for most use-cases, IMO. The `esmock` resolver doesn't need to catch every error because most error-situations would prevent one from running unit-tests and the resolver only needs to locate local-filesystem modules. The current `esmock` only lacks support for some export patterns --the rest of the behaviour that locates a module's package.json, is perfectly accurate on Windows and Unixy systems.
-
-
-[20]: https://github.com/iambumblehead/esmock/pull/68#issuecomment-1191884521
-[30]: https://github.com/facebook/jest/issues/11786#issuecomment-907136701
-[31]: https://nodejs.org/api/esm.html#resolver-algorithm-specification
-[32]: https://nodejs.org/api/packages.html#package-entry-points
-[33]: https://nodejs.org/api/esm.html#importmetaresolvespecifier-parent
-[34]: https://github.com/nodejs/modules/issues/550
-[35]: https://www.npmjs.com/package/import-meta-resolve
-[36]: https://packagephobia.com/result?p=resolvewithplus
-[37]: https://packagephobia.com/result?p=import-meta-resolve
-[38]: https://nodejs.org/api/packages.html#subpath-patterns
-[39]: https://github.com/iambumblehead/resolvewithplus
-
-
-
 ## Problems, edge cases
 
 Sometimes, when a module uses a complex export definition, `esmock` must return `{ default }` rather than `default`. This is normal and sometimes necessary. Consider these different definitions returned by `esmock`,
