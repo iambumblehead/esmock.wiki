@@ -64,6 +64,9 @@ const mocks = {
   // define mock definitions for a local file
   '../src/main.js': { start: 'go' },
 
+  // define mock definitions for a subpath
+  '#feature': { release: () => 'release time' }
+
   // define mock definitions with default and named exports
   '../src/hello.js': {
     default: () => 'world',
