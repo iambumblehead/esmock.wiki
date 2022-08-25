@@ -94,7 +94,7 @@ await esmock(`../example.js`, localmocks, globalmocks, {
   // when esmock is used to with transpiled sources
   //
   // default is the location of the callee file
-  parent: (new Error).stack.split('\n')[2]
+  parent: (new Error).stack.split('\n')[2],
 
   // should "partial mocks" be used?
   // when true, esmock will merge mock definitions into the original
@@ -104,7 +104,7 @@ await esmock(`../example.js`, localmocks, globalmocks, {
   //
   // this is useful for many situations
   // default is `false`
-  partial: false
+  partial: false,
 
   // should esmock auto-purge values it uses before returning a value?
   // when false, esmock will save mock definitions so that they can be
