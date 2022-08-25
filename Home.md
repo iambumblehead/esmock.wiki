@@ -91,7 +91,7 @@ await esmock(`../example.js`, localmocks, globalmocks, {
   
   // from which relative location should modules be resolved?
   // sometimes it is necessary to define 'import.meta.url' here,
-  // when esmock is used to with transpiled sources
+  // when transpiled sources are used
   //
   // default is the location of the callee file
   parent: (new Error).stack.split('\n')[2],
