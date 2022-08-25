@@ -78,6 +78,43 @@ const mocks = {
   // for some modules, esmock is unable to apply the short style
 }
 ```
+### configuration
+
+esmock can be called with an optional configuration object as the fourth parameter. The example below features all of the currently available options and their default values.
+``` javascript
+await esmock(`../example.js`, localmocks, globalmocks, {
+  // should esmock throw an error when a mocked module is not found?
+  // when false, dependencies can be mocked without being installed
+  //
+  // default is `true`
+  isPackageNotFoundError: true,
+  
+  // from which relative location should modules be resolved?
+  // sometimes it is necessary to define 'import.meta.url' here,
+  // when esmock is used to with transpiled sources
+  //
+  // default is the location of the callee file
+  parent: (new Error).stack.split('\n')[2]
+
+  // should "partial mocks" be used?
+  // when true, esmock will merge mock definitions into the original
+  // values exported from the module, sort of like this
+  //
+  //   Object.assign({}, originalFile, mockDefinitions);
+  //
+  // this is useful for many situations
+  // default is `false`
+  partial: false
+
+  // should esmock auto-purge values it uses before returning a value?
+  // when false, esmock will save mock definitions so that they can be
+  // used later on. this is useful when `await import` is used and needs
+  // to import a mocked value --this keeps the mocked value around for
+  // that time when import is called
+  // default is `true`
+  purge: true
+})
+```
 
 
 ## A Little Example
