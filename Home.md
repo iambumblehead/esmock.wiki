@@ -96,15 +96,12 @@ await esmock(`../example.js`, localmocks, globalmocks, {
   // default is the location of the callee file
   parent: (new Error).stack.split('\n')[2],
 
-  // should "partial mocks" be used?
-  // when true, esmock will merge mock definitions into the original
-  // values exported from the module, sort of like this
-  //
-  //   Object.assign({}, originalFile, mockDefinitions);
-  //
-  // this is useful for many situations
+  // should "strict mocks" be used?
+  // when true, mock definitions are not modified or merged with
+  // original module definitions. Strict mocking is also available
+  // through `esmock.strict`
   // default is `false`
-  partial: false,
+  strict: false,
 
   // should esmock auto-purge values it uses before returning a value?
   // when false, esmock will save mock definitions so that they can be
@@ -175,32 +172,27 @@ test('should mock module using `async import`', async t => {
 })
 ```
 
-## A Partial Example
+## A Strict Example
 
-Use `esmock.px(...)` to get a "partial mock" that merges the mock definitions into the original definition, allowing the original definitions to be imported and used inside the mocked space.
+esmock uses "partial mocking" by default, which merges mock definitions with original module definitions. "Strict mocking", where mock definitions are not modified or merged with original module definitions, is available through `esmock.strict` and `import { strict } from 'esmock'`.
 
-```js
-test('should suppport partial mocks', async () => {
-  const pathWrap = await esmock('../src/pathWrap.js', {
-    path: { dirname: () => '/path/to/file' }
-  })
+To demonstrate the difference, a target module and its usage with esmock,
+```javascript
+import p from 'path'
 
-  // an error, because path.basename was not defined
-  await assert.rejects(async () => pathWrap.basename('/dog.png'), {
-    name: 'TypeError',
-    message: 'path.basename is not a function'
-  })
-
-  // use esmock.px to create a "partial mock"
-  const pathWrapPartial = await esmock.px('../src/pathWrap.js', {
-    path: { dirname: () => '/home/' }
-  })
-
-  // no error, because "core" path.basename was merged into the mock
-  assert.deepEqual(pathWrapPartial.basename('/dog.png'), 'dog.png')
-  assert.deepEqual(pathWrapPartial.dirname(), '/home/')
-})
+console.log(p.dirname('/dog.png'), p.basename('./dog.png'))
 ```
+```javascript
+import esmock, { strict } from 'esmock'
+
+esmock('./logpath.js', { path: { basename: () => 'cat.png' } })
+// "/ cat.png"
+
+strict('./logpath.js', { path: { basename: () => 'cat.png' } })
+// Error "The requested module 'path' does not provide an export named 'dirname'"
+```
+Examples of both default and strict mocking use "path" definitions that define "basename" only and not "dirname". The regular, "partial mocking" behaviour merges the mocked "path" definition with the core "path" definition, including "path.dirname". The "strict mocking" behaviour does not modify the mock definition and "dirname" is never defined, resulting in a runtime error.
+
 
 ## Typescript
 
