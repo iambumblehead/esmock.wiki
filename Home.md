@@ -33,7 +33,7 @@ After `esmock` is installed, update your package.json "test" script to use `--lo
 }
 ```
 
-## Decide, strict or partial
+## Decide Strict or Partial
 
 **Before using esmock, consider which type of mocking suits your tests —"strict mocking" or "partial mocking".** Strict mocking strictly _**replaces**_ original module definitions with mock definitions. Partial mocking _**merges**_ original module definitions with mock definitions. Pseudocode showing the difference,
 ``` javascript
