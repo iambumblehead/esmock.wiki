@@ -42,7 +42,7 @@ After `esmock` is installed, update your package.json "test" script to use `--lo
 **Before using esmock, consider which type of mocking suits your tests —"strict mocking" or "partial mocking".** Strict mocking strictly _**replaces**_ original module definitions with mock definitions. Partial mocking _**merges**_ original module definitions with mock definitions. Pseudocode showing the difference,
 ``` javascript
 mockStrict = mockDefs;
-mockPartial = Object.assign({}, await import( '/module.js' ), mockDefs);
+mockPartial = Object.assign(await import( '/module.js' ), mockDefs);
 ```
 
 Strict mocking is recommended for safety and clarity. It forces the test context to explicitly define each mocked module definition imported by the simulated module. When source files change their exported names, mocking test files must be updated with those names. Both requirements are seen as features by advocates of strict mocking.
