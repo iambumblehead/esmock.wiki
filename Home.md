@@ -43,7 +43,7 @@ mockPartial = Object.assign({}, await import( '/module.js' ), mockDefs);
 
 Strict mocking is recommended for safety and clarity. It forces the test context to explicitly define each mocked module definition imported by the simulated module. When source files change their exported names, mocking test files must be updated with those names. Both requirements are seen as features by advocates of strict mocking.
 
-Partial mocking is recommended for brevity and simplicity. It allows the test context to define only test-relevant mocked-module definitions. For some, it "makes sense" to import and export all original definitions, while only stubbing those specifically mocked definitions.
+Partial mocking is recommended for brevity and simplicity. It allows the test context to define only test-relevant mocked-module definitions. For some situations, it makes sense to import and export all original definitions, while only stubbing those specifically mocked definitions.
 
 By default, esmock uses partial mocking. For a time, esmock used strict mocking by default. **Neither strict nor partial mocking are specifically recommended by esmock's author.** "Partial" mocking is used by default for numerous small reasons that may or may not be explained one day,
  * to use "partial mocking": import and use `esmock(...args)`,
