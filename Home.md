@@ -245,7 +245,7 @@ test('should locate modules from parentUrl, transpiled location', async () => {
 
 ## Calling esmock, jest
 
-[`jest-light-runner`](https://github.com/nicolo-ribaudo/jest-light-runner) must be used, to enable `--loader` with jest, as in [the example test here](https://github.com/iambumblehead/esmock/blob/master/tests/tests-jest/package.json). Set `jest-light-runner` as the jest runner and use NODE_OPTIONS like one of these,
+[`jest-light-runner`](https://github.com/nicolo-ribaudo/jest-light-runner) must be used to enable `--loader` with jest, as in [the example test here](https://github.com/iambumblehead/esmock/blob/master/tests/tests-jest/package.json). Set `jest-light-runner` as the jest runner and use NODE_OPTIONS like one of these,
  * `NODE_OPTIONS=--loader=esmock jest`,
  * `NODE_OPTIONS="--loader=esmock --experimental-vm-modules" jest --config jest.config.cjs`
  * [examples, using jest](https://github.com/iambumblehead/esmock/tree/master/tests/tests-jest)
