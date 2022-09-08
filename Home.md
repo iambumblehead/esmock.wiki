@@ -139,6 +139,8 @@ test('should mock modules and local files', async t => {
   t.is(main(), JSON.stringify({ foo: 'bar' }))
 })
 ```
+ * [examples, using esmock](https://github.com/iambumblehead/esmock/blob/master/tests/tests-node/esmock.node.test.js)
+
 
 
 ## Calling esmock, strict
@@ -169,6 +171,8 @@ esmock.strict('./logpath.js', { path: { basename: () => 'cat.png' } })
 // Error "The requested module 'path' does not provide an export named 'dirname'"
 ```
 The "partial mocking" behaviour merges the core "path" definition with the mocked "path" definition, to include "path.dirname". The "strict mocking" behaviour uses the mock definition with "basename" only and "dirname" is never defined, resulting in a runtime error.
+ * [examples, strict mocking](https://github.com/iambumblehead/esmock/blob/master/tests/tests-node/esmock.node.test.js#L421-L435)
+
 
 
 ## Calling esmock, await import
@@ -198,6 +202,8 @@ test('should mock module using `async import`', async t => {
   esmock.purge(loadConfig)
 })
 ```
+ * [examples, mocking await import](https://github.com/iambumblehead/esmock/blob/master/tests/tests-node/esmock.node.test.js#L305-L335)
+
 
 ## Calling esmock, typescript
 
@@ -269,7 +275,7 @@ test('should mock vue package, even when package is not installed', async () => 
 })
 ```
 
- * [example, mocking vue package not installed](https://github.com/iambumblehead/esmock/blob/master/tests/tests-node/esmock.node.test.js)
+ * [examples, mocking vue package not installed](https://github.com/iambumblehead/esmock/blob/master/tests/tests-node/esmock.node.test.js)
 
 
 <!--
