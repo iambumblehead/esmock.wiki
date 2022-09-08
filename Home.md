@@ -329,11 +329,11 @@ const functionWithProperty = () => {}
 functionWithProperty.namedValue = 'mock123'
 
 const mocked = await esmock('./mymodule.js', {
-  package1: () => 'the exported default value',
-  package2: { default: () => 'the exported default value' },
-  package3: { namedValue: 'mock123' },
-  package4: { default: { namedValue: 'mock123' } },
-  package5: { default: functionWithProperty }
+  module1: () => 'the exported default value',
+  module2: { default: () => 'the exported default value' },
+  module3: { namedValue: 'mock123' },
+  module4: { default: { namedValue: 'mock123' } },
+  module5: { default: functionWithProperty }
 })
 ```
 
