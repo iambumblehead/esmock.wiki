@@ -110,6 +110,94 @@ const mocks = {
 }
 ```
 
+## Calling esmock, basic
+
+This example mocks a package and local file imported by "./src/main.js",
+
+_/src/main.js_
+```javascript
+import serializer from 'serializepkg'
+import someDefaultExport from './someModule.js'
+
+export default () => serializer(someDefaultExport())
+```
+
+_/tests/main.js_
+```javascript
+test('should mock modules and local files', async t => {
+  const main = await esmock('../src/main.js', {
+    serializepkg: {
+      default: obj => JSON.stringify(obj)
+    },
+    '../src/someModule.js' : {
+      default: () => ({ foo: 'bar' })
+    }
+  })
+
+  // Because `serializepkg` is mocked as a function calling JSON.stringify()
+  // and `someDefaultExport` is mocked as a function returning { foo: 'bar' }
+  t.is(main(), JSON.stringify({ foo: 'bar' }))
+})
+```
+
+
+## Calling esmock, strict
+
+Use `esmock.strict` or `import { strict } from 'esmock'` in order to use strict mocking that _**replaces**_ original module definitions with mock definitions. By default, `esmock` uses partial mocking, which _**merges**_ original module definitions with mock definitions.
+
+To demonstrate the difference, a target module and its usage with esmock,
+
+_logpath.js_
+```javascript
+import p from 'path'
+
+console.log({
+ dir: p.dirname('/dog.png'),
+ base: p.basename('./dog.png')
+})
+```
+
+_logpath.test.js_
+```javascript
+import esmock, { strict } from 'esmock'
+
+esmock('./logpath.js', { path: { basename: () => 'cat.png' } })
+// "dir: /, base: cat.png"
+
+strict('./logpath.js', { path: { basename: () => 'cat.png' } })
+// Error "The requested module 'path' does not provide an export named 'dirname'"
+```
+The "partial mocking" behaviour merges the core "path" definition with the mocked "path" definition, to include "path.dirname". The "strict mocking" behaviour uses the mock definition with "basename" only and "dirname" is never defined, resulting in a runtime error.
+
+
+## Calling esmock, await import
+
+Use `esmock.p(...)` to mock `await import`'d modules. When `esmock.p` is used, mock definitions are saved and returned later, when a module is imported dynamically. For example, let's use `esmock.p()` to test a different file that calls `await import('eslint')`,
+
+_loadConfig.js_
+``` javascript
+export default async function loadConfig (config) {
+  const eslint = await import('eslint')
+
+  return new eslint.ESLint(config)
+}
+```
+
+_loadConfig.test.js_
+``` javascript
+test('should mock module using `async import`', async t => {
+  const loadConfig = await esmock.p('./loadConfig.js', {
+    eslint: { ESLint: o => o }
+  })
+
+  t.is(await loadConfig('config'), 'config')
+
+  // the test runner ends each test process to free memory
+  // you probably don't need to call purge, demonstrated below,
+  esmock.purge(loadConfig)
+})
+```
+
 ## Calling esmock, typescript
 
 `esmock` can be chained with [ts-node/esm][11] or [tsm][13] to mock typescript files. See [the examples here.][12] Situations that use sourcemaps and transpiled sources may require tests to specify a `parentUrl`, usually `import.meta.url`, to define the relative location from which mocked modules are located.
@@ -163,6 +251,26 @@ test('should locate modules from parentUrl, transpiled location', async () => {
  * [examples, using jest](https://github.com/iambumblehead/esmock/tree/master/tests/tests-jest)
 
 
+## Calling esmock, absent modules
+
+Use the option param `isPackageNotFoundError: false` to mock modules not installed,
+```javascript
+test('should mock vue package, even when package is not installed', async () => {
+  const component = await esmock('../local/notinstalledVueComponent.js', {
+    vue: {
+      h: (...args) => args
+    }
+  }, {}, {
+    isModuleNotFoundError: false
+  })
+
+  assert.strictEqual(component()[0], 'svg')
+})
+```
+
+ * [example, mocking vue package not installed](https://github.com/iambumblehead/esmock/blob/master/tests/tests-node/esmock.node.test.js)
+
+
 <!--
 ### configuration
 
@@ -201,96 +309,6 @@ await esmock(`../example.js`, localmocks, globalmocks, {
 -->
 
 
-## A Little Example
-
-This example mocks a package and a local file imported by "./src/main.js",
-
-_/src/main.js_
-```javascript
-import serializer from 'serializepkg'
-import someDefaultExport from './someModule.js'
-
-export default () => serializer(someDefaultExport())
-```
-
-_/tests/main.js_
-```javascript
-test('should mock modules and local files', async t => {
-  const main = await esmock('../src/main.js', {
-    serializepkg: {
-      default: obj => JSON.stringify(obj)
-    },
-    '../src/someModule.js' : {
-      default: () => ({ foo: 'bar' })
-    }
-  })
-
-  // Because `serializepkg` is mocked as a function calling JSON.stringify()
-  // and `someDefaultExport` is mocked as a function returning { foo: 'bar' }
-  t.is(main(), JSON.stringify({ foo: 'bar' }))
-})
-```
-
-## A Lazy Example
-
-Use `esmock.p(...)` to mock `await import`'d modules. When `esmock.p` is used, mock definitions are saved and returned later, when a module is imported dynamically. For example, let's use `esmock.p()` to test a different file that calls `await import('eslint')`,
-
-_loadConfig.js_
-``` javascript
-export default async function loadConfig (config) {
-  const eslint = await import('eslint')
-
-  return new eslint.ESLint(config)
-}
-```
-
-_loadConfig.test.js_
-``` javascript
-test('should mock module using `async import`', async t => {
-  const loadConfig = await esmock.p('./loadConfig.js', {
-    eslint: { ESLint: o => o }
-  })
-
-  t.is(await loadConfig('config'), 'config')
-
-  // the test runner ends each test process to free memory
-  // you probably don't need to call purge, demonstrated below,
-  esmock.purge(loadConfig)
-})
-```
-
-## A Strict Example
-
-esmock uses "partial mocking" by default, which merges mock definitions with original module definitions. "Strict mocking", where mock definitions are not modified or merged with original module definitions, is available through `esmock.strict` and `import { strict } from 'esmock'`.
-
-To demonstrate the difference, a target module and its usage with esmock,
-```javascript
-import p from 'path'
-
-console.log(p.dirname('/dog.png'), p.basename('./dog.png'))
-```
-```javascript
-import esmock, { strict } from 'esmock'
-
-esmock('./logpath.js', { path: { basename: () => 'cat.png' } })
-// "/ cat.png"
-
-strict('./logpath.js', { path: { basename: () => 'cat.png' } })
-// Error "The requested module 'path' does not provide an export named 'dirname'"
-```
-Examples of both default and strict mocking use "path" definitions that define "basename" only and not "dirname". The regular, "partial mocking" behaviour merges the mocked "path" definition with the core "path" definition, including "path.dirname". The "strict mocking" behaviour does not modify the mock definition and "dirname" is never defined, resulting in a runtime error.
-
-
-## Typescript
-
-`esmock` can be chained with [ts-node/esm][11] or [tsm][13] to mock typescript files. See [the examples here.][12]
-
-Typescript-support is a recent thing that comes with chained loader calls, [added in node v18.6.0.][10]
-
-[10]: https://github.com/nodejs/node/releases/tag/v18.6.0
-[11]: https://github.com/TypeStrong/ts-node#node-flags-and-other-tools
-[12]: https://github.com/iambumblehead/esmock/tree/master/tests
-[13]: https://www.npmjs.com/package/tsm
 
 
 ## Problems, edge cases
