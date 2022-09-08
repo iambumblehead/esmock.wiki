@@ -37,6 +37,21 @@ After `esmock` is installed, update your package.json "test" script to use `--lo
 }
 ```
 
+## Hello World
+``` javascript
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import esmock from 'esmock'
+
+test('should mock hello world', async () => {
+  const hello = await esmock('../src/hello.js', {
+    '../src/icons': { world: '🌎' }
+  })
+  
+  assert.strictEqual(hello('world'), '🌎')
+})
+```
+
 ## Decide Strict or Partial
 
 Before using esmock, decide which mocking type suits your tests —"strict mocking" or "partial mocking".
