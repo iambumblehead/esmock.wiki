@@ -219,7 +219,7 @@ test('should locate modules from parentUrl, transpiled location', async () => {
     os: { hostname: () => 'locale' }
   });
   
-  assert.strictEqual(indexModule.getHostname, 'local')
+  assert.strictEqual(indexModule.getHostname(), 'local')
 })
 ```
 
