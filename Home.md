@@ -254,7 +254,7 @@ test('should locate modules from parentUrl, transpiled location', async () => {
 
 ## Calling esmock, absent module
 
-Use the option param `isPackageNotFoundError: false` to mock modules not installed,
+Use the option param `isModuleNotFoundError: false` to mock modules not installed,
 ```javascript
 test('should mock vue package, even when package is not installed', async () => {
   const component = await esmock('../local/notinstalledVueComponent.js', {
