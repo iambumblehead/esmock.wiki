@@ -73,7 +73,7 @@ Partial mocking is recommended for brevity and simplicity. It allows the test co
  * to use "strict mocking" `import { strict as esmock } from 'esmock'` or use `esmock.strict(...args)`
 
 
-## How to Call
+## Calling esmock
 
 `esmock` returns an imported module with an import tree composed from original and mock definitions, with syntax as follows,
 ```javascript
@@ -109,6 +109,61 @@ const mocks = {
   '../src/init.js': () => 'init'
 }
 ```
+
+## Calling esmock, typescript
+
+`esmock` can be chained with [ts-node/esm][11] or [tsm][13] to mock typescript files. See [the examples here.][12] Situations that use sourcemaps and transpiled sources may require tests to specify a `parentUrl`, usually `import.meta.url`, to define the relative location from which mocked modules are located.
+
+The parentUrl can be defined as the second param, and `esmock` then uses a different call signature where third and fourth params define child and global mocks,
+```javascript
+await esmock(
+  './to/module.js', // filepath to the source module being tested
+  import.meta.url, // parentUrl from which mocked modules should be resolved
+  { ...childmocks }, // mock definitions imported by the source module, directly
+  { ...globalmocks }) // mock definitions imported anywhere in the source import tree
+```
+
+Calling `esmock` with a parentUrl as the second parameter,
+```javascript
+test('should locate modules from parentUrl, transpiled location', async () => {
+  const indexModule = await esmock('../index.js', import.meta.url, {
+    os: { hostname: () => 'locale' }
+  });
+  
+  assert.strictEqual(indexModule.getHostname, 'local')
+})
+```
+
+Calling `esmock` with a fourth options parameter, 'parent', is another way
+```javascript
+test('should locate modules from parentUrl, transpiled location', async () => {
+  const indexModule = await esmock('../index.js', {
+    os: { hostname: () => 'locale' }
+  }, null, { parent: import.meta.url });
+  
+  assert.strictEqual(indexModule.getHostname, 'local')
+})
+```
+
+ * [examples, chaining loaders][12]
+ * [examples, defining parentUrl](https://github.com/iambumblehead/esmock/blob/master/tests/tests-source-map/src/__tests__/index.test.ts)
+
+
+[10]: https://github.com/nodejs/node/releases/tag/v18.6.0
+[11]: https://github.com/TypeStrong/ts-node#node-flags-and-other-tools
+[12]: https://github.com/iambumblehead/esmock/tree/master/tests
+[13]: https://www.npmjs.com/package/tsm
+
+
+## Calling esmock, jest
+
+[`jest-light-runner`](https://github.com/nicolo-ribaudo/jest-light-runner) must be used, to enable `--loader` with jest, as in [the example test here](https://github.com/iambumblehead/esmock/blob/master/tests/tests-jest/package.json). Set `jest-light-runner` as the jest runner and use NODE_OPTIONS like one of these,
+ * `NODE_OPTIONS=--loader=esmock jest`,
+ * `NODE_OPTIONS="--loader=esmock --experimental-vm-modules" jest --config jest.config.cjs`
+ * [examples, using jest](https://github.com/iambumblehead/esmock/tree/master/tests/tests-jest)
+
+
+<!--
 ### configuration
 
 esmock can be called with an optional configuration object as the fourth parameter. The example below features all of the currently available options and their default values.
@@ -143,6 +198,7 @@ await esmock(`../example.js`, localmocks, globalmocks, {
   purge: true
 })
 ```
+-->
 
 
 ## A Little Example
