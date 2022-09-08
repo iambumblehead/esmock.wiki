@@ -10,7 +10,7 @@
 **esmock** provides native ESM import mocking on a per-unit basis.
 
 
-## How to Install
+## Install
 
 ```shell
 $ npm install --save-dev esmock
@@ -311,7 +311,7 @@ await esmock(`../example.js`, localmocks, globalmocks, {
 
 
 
-## Problems, edge cases
+## Problems or Edge Cases
 
 Sometimes, when a module uses a complex export definition, `esmock` must return `{ default }` rather than `default`. This is normal and sometimes necessary. Consider these different definitions returned by `esmock`,
 ```javascript
