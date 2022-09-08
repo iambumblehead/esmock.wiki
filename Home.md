@@ -143,9 +143,7 @@ test('should mock modules and local files', async t => {
 
 ## Calling esmock, strict
 
-Use `esmock.strict` or `import { strict } from 'esmock'` to use strict mocking that _**replaces**_ original module definitions with mock definitions. By default, `esmock` uses partial mocking, which _**merges**_ original module definitions with mock definitions.
-
-To demonstrate the difference, a target module and its usage with esmock,
+Use `esmock.strict` or `import { strict } from 'esmock'` to use strict mocking that _**replaces**_ (rather than merges) original module definitions with mock definitions. To demonstrate the difference, a target module and its usage with esmock,
 
 _logpath.js_
 ```javascript
