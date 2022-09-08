@@ -75,7 +75,7 @@ Partial mocking is recommended for brevity and simplicity. It allows the test co
 
 ## Calling esmock
 
-`esmock` returns an imported module with an import tree composed from original and mock definitions, with syntax as follows,
+`esmock` returns an imported module with an import tree composed of original and mock definitions,
 ```javascript
 await esmock(
   './to/module.js', // filepath to the source module being tested
@@ -83,7 +83,7 @@ await esmock(
   { ...globalmocks }) // mock definitions imported anywhere in the source import tree
 ```
 
-Child and global "mocks" definitions are both passed to `esmock` in the following way,
+Child and global "mocks" passed to `esmock` are both defined the same way,
 ```javascript
 const mocks = {
   // define mock definitions for a package
