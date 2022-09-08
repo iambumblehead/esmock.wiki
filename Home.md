@@ -112,7 +112,7 @@ const mocks = {
 
 ## Calling esmock, basic
 
-This example mocks a package and local file imported by "./src/main.js",
+This example mocks imported package and local file modules,
 
 _/src/main.js_
 ```javascript
@@ -165,6 +165,9 @@ esmock('./logpath.js', { path: { basename: () => 'cat.png' } })
 // "dir: /, base: cat.png"
 
 strict('./logpath.js', { path: { basename: () => 'cat.png' } })
+// Error "The requested module 'path' does not provide an export named 'dirname'"
+
+esmock.strict('./logpath.js', { path: { basename: () => 'cat.png' } })
 // Error "The requested module 'path' does not provide an export named 'dirname'"
 ```
 The "partial mocking" behaviour merges the core "path" definition with the mocked "path" definition, to include "path.dirname". The "strict mocking" behaviour uses the mock definition with "basename" only and "dirname" is never defined, resulting in a runtime error.
