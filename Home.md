@@ -251,7 +251,7 @@ test('should locate modules from parentUrl, transpiled location', async () => {
  * [examples, using jest](https://github.com/iambumblehead/esmock/tree/master/tests/tests-jest)
 
 
-## Calling esmock, absent modules
+## Calling esmock, absent module
 
 Use the option param `isPackageNotFoundError: false` to mock modules not installed,
 ```javascript
