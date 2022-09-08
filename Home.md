@@ -75,23 +75,15 @@ Partial mocking is recommended for brevity and simplicity. It allows the test co
 
 ## How to Call
 
-`esmock` returns a "simulated" module composed of a source module and mock definitions, with syntax as follows:
+`esmock` returns an imported module with an import tree composed from original and mock definitions, with syntax as follows,
 ```javascript
-const simulated = await esmock(
+await esmock(
   './to/module.js', // filepath to the source module being tested
-  { ...childmocks }, // mock definitions imported by the sim module, directly
-  { ...globalmocks }) // mock definitions imported anywhere in the sim module
-
-// esmock tries to return a default export as the simulated result
-const defaultExport = simulated;
-
-// esmock also tries to define a result with "named" and "default" exports
-const { default: defaultExport, namedExport } = simulated;
-
-// the definition returned by esmock will depend on the source module
+  { ...childmocks }, // mock definitions imported by the source module, directly
+  { ...globalmocks }) // mock definitions imported anywhere in the source import tree
 ```
 
-The "mock" definitions passed to `esmock` are defined in the following way,
+Child and global "mocks" definitions are both passed to `esmock` in the following way,
 ```javascript
 const mocks = {
   // define mock definitions for a package
@@ -106,15 +98,15 @@ const mocks = {
   // define mock definitions for a subpath
   '#feature': { release: () => 'release time' }
 
-  // define mock definitions with default and named exports
+  // define mock definitions with default and/or named exports
   '../src/hello.js': {
     default: () => 'world',
     exportedFunction: () => 'foo'
   },
 
   // define mock definitions with short-hand default exports
+  // esmock is unable to apply this short style for some modules
   '../src/init.js': () => 'init'
-  // for some modules, esmock is unable to apply the short style
 }
 ```
 ### configuration
