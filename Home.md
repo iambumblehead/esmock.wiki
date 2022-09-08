@@ -33,7 +33,7 @@ After `esmock` is installed, update your package.json "test" script to use `--lo
   },
   "jest": {
     "runner": "jest-light-runner"
-  },
+  }
 }
 ```
 
