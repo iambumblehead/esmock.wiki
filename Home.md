@@ -105,7 +105,6 @@ const mocks = {
   },
 
   // with short-hand default exports
-  // esmock is unable to apply this short style for some modules
   '../src/init.js': () => 'init'
 }
 ```
