@@ -28,7 +28,7 @@ After `esmock` is installed, update your package.json "test" script to use `--lo
     "test-ava": "NODE_OPTIONS=--loader=esmock ava",
     "test-uvu": "NODE_OPTIONS=--loader=esmock uvu spec",
     "test-tsm": "node --loader=tsm --loader=esmock --test *ts",
-    "test-ts-node": "node --loader=ts-node/esm --loader=esmock --test *ts",
+    "test-ts": "node --loader=ts-node/esm --loader=esmock --test *ts",
     "test-jest": "NODE_OPTIONS=--loader=esmock jest"
   },
   "jest": {
@@ -86,25 +86,25 @@ await esmock(
 Child and global "mocks" passed to `esmock` are both defined the same way,
 ```javascript
 const mocks = {
-  // define mock definitions for a package
+  // for a package
   eslint: { ESLint: cfg => cfg },
 
-  // define mock definitions for a core module
+  // for a core module
   fs: { readFileSync: () => 'returns this globally' },
 
-  // define mock definitions for a local file
+  // for a local file
   '../src/main.js': { start: 'go' },
 
-  // define mock definitions for a subpath
+  // for a subpath
   '#feature': { release: () => 'release time' }
 
-  // define mock definitions with default and/or named exports
+  // with default and/or named exports
   '../src/hello.js': {
     default: () => 'world',
     exportedFunction: () => 'foo'
   },
 
-  // define mock definitions with short-hand default exports
+  // with short-hand default exports
   // esmock is unable to apply this short style for some modules
   '../src/init.js': () => 'init'
 }
