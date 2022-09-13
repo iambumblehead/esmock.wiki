@@ -60,13 +60,14 @@ Before using esmock, decide which mocking type suits your tests —"strict mocki
 ```javascript
 mockStrict = mockDefs
 ```
-Strict mocking is recommended for safety and clarity. It forces the test context to explicitly define each mocked module definition imported to the mocked import tree. When exported names are renamed in source files, mocking test files must be updated with those names. Both requirements are seen as features by advocates of strict mocking.
-
 **Partial Mocking** _**merges**_ original module definitions with mock definitions.
 ```javascript
 mockPartial = Object.assign(await import('/module.js'), mockDefs)
 ```
-Partial mocking is recommended for brevity and simplicity. It allows the test context to define only test-relevant mocked-module definitions. For some situations, it makes sense to import and export all original definitions, while only stubbing those specifically mocked definitions.
+
+**Strict mocking** is recommended for safety and clarity. It forces the test context to explicitly define each mocked module definition imported to the mocked import tree. When exported names are renamed in source files, mocking test files must be updated with those names. Both requirements are seen as features by advocates of strict mocking.
+
+**Partial mocking** is recommended for brevity and simplicity. It allows the test context to define only test-relevant mocked-module definitions. For some situations, it makes sense to import and export all original definitions, while only stubbing those specifically mocked definitions.
 
 **Neither strict nor partial mocking are specifically recommended by esmock's author.** esmock supports both strict and partial mocking and uses partial mocking by default,
  * to use "partial mocking" import and use `esmock(...args)`
@@ -111,7 +112,7 @@ const mocks = {
 
 ## Calling esmock, basic
 
-This example mocks imported package and local file modules,
+This example mocks a local file and a package,
 
 _/src/main.js_
 ```javascript
@@ -169,7 +170,7 @@ strict('./logpath.js', { path: { basename: () => 'cat.png' } })
 esmock.strict('./logpath.js', { path: { basename: () => 'cat.png' } })
 // Error "The requested module 'path' does not provide an export named 'dirname'"
 ```
-The "partial mocking" behaviour merges the core "path" definition with the mocked "path" definition, to include "path.dirname". The "strict mocking" behaviour uses the mock definition with "basename" only and "dirname" is never defined, resulting in a runtime error.
+The "strict mocking" behaviour uses the mock definition with "basename" only and "dirname" is never defined, resulting in a runtime error.
  * [examples, strict mocking](https://github.com/iambumblehead/esmock/blob/master/tests/tests-node/esmock.node.test.js#L421-L435)
 
 
