@@ -56,11 +56,11 @@ test('should mock hello world', async () => {
 
 Before using esmock, decide which mocking type suits your tests —"strict mocking" or "partial mocking".
 
-**Strict Mocking** _**replaces**_ original module definitions with mock definitions,
+**Strict mocking** _**replaces**_ original module definitions with mock definitions
 ```javascript
 mockStrict = mockDefs
 ```
-**Partial Mocking** _**merges**_ original module definitions with mock definitions.
+**Partial mocking** _**merges**_ original module definitions with mock definitions
 ```javascript
 mockPartial = Object.assign(await import('/module.js'), mockDefs)
 ```
