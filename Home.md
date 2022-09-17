@@ -65,7 +65,7 @@ mockStrict = mockDefs
 mockPartial = Object.assign(await import('/module.js'), mockDefs)
 ```
 
-**Strict mocking** is recommended for safety and clarity. It forces the test context to explicitly define each mocked module definition imported to the mocked import tree. When exported names are renamed in source files, mocking test files must be updated with those names. Both requirements are seen as features by advocates of strict mocking.
+**Strict mocking** is recommended for safety and clarity. For each mocked-module, the test context must explicitly define every name imported to the mock tree. When imported names are renamed in source files, mocking test files must be updated with those names. Both requirements are seen as features by advocates of strict mocking.
 
 **Partial mocking** is recommended for brevity and simplicity. It allows the test context to define only test-relevant mocked-module definitions. For some situations, it makes sense to import and export all original definitions, while only stubbing those specifically mocked definitions.
 
