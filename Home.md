@@ -242,6 +242,7 @@ test('should locate modules from parentUrl, transpiled location', async () => {
 
  * [examples, chaining loaders][12]
  * [examples, defining parentUrl](https://github.com/iambumblehead/esmock/blob/master/tests/tests-source-map/src/__tests__/index.test.ts)
+ * [examples, using ts and jest,](https://github.com/iambumblehead/esmock/tree/master/tests/tests-jest-ts) jest-light-runner required
 
 
 [10]: https://github.com/nodejs/node/releases/tag/v18.6.0
@@ -256,6 +257,7 @@ test('should locate modules from parentUrl, transpiled location', async () => {
  * `NODE_OPTIONS=--loader=esmock jest`,
  * `NODE_OPTIONS="--loader=esmock --experimental-vm-modules" jest --config jest.config.cjs`
  * [examples, using jest](https://github.com/iambumblehead/esmock/tree/master/tests/tests-jest)
+ * [examples, using ts and jest,](https://github.com/iambumblehead/esmock/tree/master/tests/tests-jest-ts) jest-light-runner required
 
 
 ## Calling esmock, absent module
