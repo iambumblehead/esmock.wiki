@@ -229,17 +229,6 @@ test('should locate modules from parentUrl, transpiled location', async () => {
 })
 ```
 
-Calling `esmock` with a fourth options parameter, 'parent', is another way
-```javascript
-test('should locate modules from parentUrl, transpiled location', async () => {
-  const indexModule = await esmock('../index.js', {
-    os: { hostname: () => 'locale' }
-  }, null, { parent: import.meta.url });
-  
-  assert.strictEqual(indexModule.getHostname(), 'local')
-})
-```
-
  * [examples, chaining loaders][12]
  * [examples, defining parentUrl](https://github.com/iambumblehead/esmock/blob/master/tests/tests-source-map/src/__tests__/index.test.ts)
  * [examples, using ts and jest,](https://github.com/iambumblehead/esmock/tree/master/tests/tests-jest-ts) jest-light-runner required
