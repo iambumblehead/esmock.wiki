@@ -222,7 +222,7 @@ Calling `esmock` with a parentUrl as the second parameter,
 ```javascript
 test('should locate modules from parentUrl, transpiled location', async () => {
   const indexModule = await esmock('../index.js', import.meta.url, {
-    os: { hostname: () => 'locale' }
+    os: { hostname: () => 'local' }
   });
   
   assert.strictEqual(indexModule.getHostname(), 'local')
