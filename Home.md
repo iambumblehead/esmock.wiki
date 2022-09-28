@@ -87,25 +87,25 @@ await esmock(
 Child and global "mocks" passed to `esmock` are both defined the same way,
 ```javascript
 const mocks = {
-  // for a package
+  // package
   eslint: { ESLint: cfg => cfg },
 
-  // for a core module
+  // core module
   fs: { readFileSync: () => 'returns this globally' },
 
-  // for a local file
+  // local file
   '../src/main.js': { start: 'go' },
 
-  // for a subpath
+  // subpath
   '#feature': { release: () => 'release time' }
 
-  // with default and/or named exports
+  // default and/or named exports
   '../src/hello.js': {
     default: () => 'world',
     exportedFunction: () => 'foo'
   },
 
-  // with short-hand default exports
+  // short-hand default exports
   '../src/init.js': () => 'init'
 }
 ```
