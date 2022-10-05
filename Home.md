@@ -174,6 +174,37 @@ The "strict mocking" behaviour uses the mock definition with "basename" only and
  * [examples, strict mocking](https://github.com/iambumblehead/esmock/blob/master/tests/tests-node/esmock.node.test.js#L421-L435)
 
 
+## Calling esmock, strictest
+
+Use `esmock.strictest` or `import { strictest } from 'esmock'` to use the strictest version of esmock that requires every module imported to the target module to be mocked.
+```javascript
+const strictestTree = await esmock.strictest(
+  '../local/importsCoreLocalAndPackage.js', {
+    path: { basename: () => 'core' },
+    '../local/usesCoreModule.js': { readPath: () => 'local' },
+    'form-urlencoded': () => 'package'
+  }
+)
+
+assert.deepEqual(strictestTree.corePathBasename(), 'core')
+assert.deepEqual(strictestTree.localReadSync(), 'local')
+assert.deepEqual(strictestTree.packageFn(), 'package')
+
+await assert.rejects(async () => esmock.strictest(
+  '../local/importsCoreLocalAndPackage.js', {
+    '../local/usesCoreModule.js': { readPath: () => 'local' },
+    'form-urlencoded': () => 'package'
+  }
+), {
+  name: 'Error',
+  message: new RegExp(
+    'un-mocked moduleId: "node:path" \\(used by .*importsCoreLocalAndPackage.js\\)')
+})
+```
+
+ * [examples, strictest mocking](https://github.com/iambumblehead/esmock/blob/master/tests/tests-node/esmock.node.test.js#L437-L487)
+
+
 
 ## Calling esmock, await import
 
