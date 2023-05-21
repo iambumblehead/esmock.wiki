@@ -97,7 +97,7 @@ const mocks = {
   '../src/main.js': { start: 'go' },
 
   // subpath
-  '#feature': { release: () => 'release time' }
+  '#feature': { release: () => 'release time' },
 
   // default and/or named exports
   '../src/hello.js': {
