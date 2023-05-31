@@ -74,7 +74,7 @@ mockPartial = Object.assign(await import('/module.js'), mockDefs)
  * to use "strict mocking" `import { strict as esmock } from 'esmock'` or use `esmock.strict(...args)`
 
 
-## Calling esmock
+## Call esmock
 
 `esmock` returns an imported module with an import tree composed of original and mock definitions,
 ```javascript
@@ -110,7 +110,7 @@ const mocks = {
 }
 ```
 
-## Calling esmock, basic
+## Call esmock, basic
 
 This example mocks a local file and a package,
 
@@ -143,7 +143,7 @@ test('should mock modules and local files', async t => {
 
 
 
-## Calling esmock, strict
+## Call esmock, strict
 
 Use `esmock.strict` or `import { strict } from 'esmock'` to use strict mocking that _**replaces**_ (rather than merges) original module definitions with mock definitions. To demonstrate the difference, a target module and its usage with esmock,
 
@@ -174,7 +174,7 @@ The "strict mocking" behaviour uses the mock definition with "basename" only and
  * [examples, strict mocking](https://github.com/iambumblehead/esmock/blob/master/tests/tests-node/esmock.node.test.js#L421-L435)
 
 
-## Calling esmock, strictest
+## Call esmock, strictest
 
 Use `esmock.strictest` or `import { strictest } from 'esmock'` to use the strictest version of esmock that requires every module imported to the target module to be mocked.
 ```javascript
@@ -205,8 +205,31 @@ await assert.rejects(async () => esmock.strictest(
  * [examples, strictest mocking](https://github.com/iambumblehead/esmock/blob/master/tests/tests-node/esmock.node.test.js#L437-L487)
 
 
+## Call esmock, globals
 
-## Calling esmock, await import
+To mock global variables, add mock global definitions to an 'import' namespace. This example mocks the global variable 'fetch'. A new line is added at the top of the mocked file, which imports the mocked global definition; `import { fetch } from 'file:///esmock.js'`
+
+_req.js_
+``` javascript
+export default async url => fetch(url + '?limit=10')
+```
+
+_req.test.js_
+``` javascript
+const mockedReq = await esmock('../src/req.js', {
+  import: {
+    fetch: () => '[["jim",1],["jen",2]]'
+  }
+})
+
+await mockedReq() // '[["jim",1],["jen",2]]'
+```
+
+ * [examples, global mocking](https://github.com/iambumblehead/esmock/blob/master/tests/tests-node/esmock.node.global.test.js)
+
+
+
+## Call esmock, await import
 
 Use `esmock.p(...)` to mock `await import`'d modules. When `esmock.p` is used, mock definitions are saved and returned later, when a module is imported dynamically. For example, let's use `esmock.p()` to test a different file that calls `await import('eslint')`,
 
@@ -236,7 +259,7 @@ test('should mock module using `async import`', async t => {
  * [examples, mocking await import](https://github.com/iambumblehead/esmock/blob/master/tests/tests-node/esmock.node.test.js#L305-L335)
 
 
-## Calling esmock, typescript
+## Call esmock, typescript
 
 `esmock` can be chained with [ts-node/esm][11] or [tsm][13] to mock typescript files. See [the examples here.][12] Situations that use sourcemaps and transpiled sources may require tests to specify a `parentUrl`, usually `import.meta.url`, to define the relative location from which mocked modules are located.
 
@@ -271,7 +294,7 @@ test('should locate modules from parentUrl, transpiled location', async () => {
 [13]: https://www.npmjs.com/package/tsm
 
 
-## Calling esmock, jest
+## Call esmock, jest
 
 [`jest-light-runner`](https://github.com/nicolo-ribaudo/jest-light-runner) must be used to enable `--loader` with jest, as in [the example test here](https://github.com/iambumblehead/esmock/blob/master/tests/tests-jest/package.json). Set `jest-light-runner` as the jest runner and use NODE_OPTIONS like one of these,
  * `NODE_OPTIONS=--loader=esmock jest`,
@@ -280,7 +303,7 @@ test('should locate modules from parentUrl, transpiled location', async () => {
  * [examples, using ts and jest,](https://github.com/iambumblehead/esmock/tree/master/tests/tests-jest-ts) jest-light-runner required
 
 
-## Calling esmock, absent module
+## Call esmock, absent module
 
 Use the option param `isModuleNotFoundError: false` to mock modules not installed,
 ```javascript
