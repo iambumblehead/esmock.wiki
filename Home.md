@@ -31,6 +31,10 @@ After `esmock` is installed, update your package.json "test" script to use `--lo
     "test-ts": "node --loader=ts-node/esm --loader=esmock --test *ts",
     "test-jest": "NODE_OPTIONS=--loader=esmock jest"
   },
+  "ava": [
+    "ava is incompatible w/ --loader and node v20 or greater",
+    "https://github.com/avajs/ava/issues/3195"
+  ],
   "jest": {
     "runner": "jest-light-runner"
   }
@@ -92,6 +96,9 @@ const mocks = {
 
   // core module
   fs: { readFileSync: () => 'returns this globally' },
+
+  // global variable
+  import: { fetch: () => ({ res: 200 }) },
 
   // local file
   '../src/main.js': { start: 'go' },
@@ -207,7 +214,7 @@ await assert.rejects(async () => esmock.strictest(
 
 ## Call esmock, globals
 
-To mock global variables, add mock global definitions to an 'import' namespace. This example mocks the global variable 'fetch'. A new line is added at the top of the mocked file, which imports the mocked global definition; `import { fetch } from 'file:///esmock.js'`
+Add mock global definitions to an 'import' namespace. This example mocks the global variable 'fetch'. A new line is added to the top of the mocked file at runtime, which imports the mocked global definition like this; `import { fetch } from 'file:///esmock.js'`
 
 _req.js_
 ``` javascript
