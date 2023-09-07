@@ -349,7 +349,7 @@ test('mock a module from another workspace', async () => {
 })
 ```
 
-To get around this limitation, `module.createRequire` can be used as seen below. Credit to @tpluscode) for [describing this approach.](https://github.com/iambumblehead/esmock/issues/235)
+To get around this limitation, `module.createRequire` can be used as seen below. Credit to @tpluscode for [describing this approach.](https://github.com/iambumblehead/esmock/issues/235)
 ``` javascript
 import test from 'node:test'
 import assert from 'node:assert/strict'
