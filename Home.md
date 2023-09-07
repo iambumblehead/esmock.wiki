@@ -330,6 +330,49 @@ test('should mock vue package, even when package is not installed', async () => 
  * [examples, mocking vue package not installed](https://github.com/iambumblehead/esmock/blob/master/tests/tests-node/esmock.node.test.js)
 
 
+## Call esmock, npm workspaces
+
+The `esmock` resolver is unable to resolve modules in other workpaces. The below sample, which attempts to mock a module in another workspace, will not work,
+``` javascript
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import esmock from 'esmock'
+
+test('mock a module from another workspace', async () => {
+  const sut = await esmock('./moduleInCurrentWorkspace.js', {
+    moduleInOtherWorkspace: {
+      foo: () => 'bar'
+    }
+  })
+
+  assert.equal(sut(), 'bar')
+})
+```
+
+To get around this limitation, `module.createRequire` can be used as seen below. Credit to @tpluscode) for [describing this approach.](https://github.com/iambumblehead/esmock/issues/235)
+``` javascript
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import esmock from 'esmock'
+import module from 'module'
+
+const require = module.createRequire(import.meta.url)
+
+test('mock a module from another workspace', async () => {
+  const sut = await esmock('./moduleInCurrentWorkspace.js', {
+    [require.resolve('moduleInOtherWorkspace')]: {
+      foo: () => 'bar'
+    }
+  })
+
+  assert.equal(sut(), 'bar')
+})
+```
+
+ * [examples, issue with description](https://github.com/iambumblehead/esmock/issues/235)
+
+
+
 <!--
 ### configuration
 
