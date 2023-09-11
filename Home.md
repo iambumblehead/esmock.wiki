@@ -16,7 +16,7 @@
 $ npm install --save-dev esmock
 ```
 
-After `esmock` is installed, update your package.json "test" script to use `--loader=esmock`
+_**Note: For versions of node prior to v20.6.0,** "--loader" command line arguments must be used with `esmock` as demonstrated below. Current versions of node do not require "--loader"._
 ```json
 {
   "name": "give-esmock-a-star",
@@ -29,12 +29,9 @@ After `esmock` is installed, update your package.json "test" script to use `--lo
     "test-uvu": "NODE_OPTIONS=--loader=esmock uvu spec",
     "test-tsm": "node --loader=tsm --loader=esmock --test *ts",
     "test-ts": "node --loader=ts-node/esm --loader=esmock --test *ts",
-    "test-jest": "NODE_OPTIONS=--loader=esmock jest"
+    "test-jest": "NODE_OPTIONS=--loader=esmock jest",
+    "test-tsx": "⚠ https://github.com/esbuild-kit/tsx/issues/264"
   },
-  "ava": [
-    "ava is incompatible w/ --loader and node v20 or greater",
-    "https://github.com/avajs/ava/issues/3195"
-  ],
   "jest": {
     "runner": "jest-light-runner"
   }
