@@ -396,6 +396,9 @@ await esmock(`../example.js`, localmocks, globalmocks, {
 -->
 
 
+## Older Node Versions
+
+`esmock` technically works in Node v14 and possibly still v12. Node v14 was removed from the `esmock` test pipeline due to un-solvable npm-related issues that break the pipeline; https://github.com/npm/cli/issues/2663 
 
 
 ## Problems or Edge Cases
