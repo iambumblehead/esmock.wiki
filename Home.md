@@ -329,12 +329,45 @@ test('should mock vue package, even when package is not installed', async () => 
 
 ## Call esmock, yarn pnp
 
-`esmock` is unable to resolve pnp modules. This example call to mock a pnp-installed module fails,
-``` javascript
-await esmock('./module.js', { ApnpModule: { foo: () => 'bar' } })
+`esmock` is unable to resolve pnp modules due to [resolver](https://github.com/iambumblehead/resolvewithplus) limitations. To fix that issue, `esmock` supports custom resolvers (since version [2.5.3](https://github.com/iambumblehead/esmock/releases/tag/v2.5.3)) through `resolver` property in options object.
+
+Here is a simple PnP resolver:
+
+```javascript
+import { isBuiltin } from "node:module";
+import { pathToFileURL } from "node:url";
+// https://yarnpkg.com/advanced/pnpapi#requirepnpapi
+import pnpapi from "pnpapi";
+
+export const resolver = (id, parent) => {
+  // required according to https://nodejs.org/dist/latest-v20.x/docs/api/esm.html#resolution-algorithm-specification
+  if (isBuiltin(id)) {
+    return id.startsWith("node:") ? id : `node:${id}`;
+  }
+
+  // special module id used by esmock, PnP engine can't handle it properly
+  if (id === "import") {
+    return null;
+  }
+
+  const path = pnpapi.resolveRequest(id, parent);
+
+  // esmock accepts file URL instead of regular path
+  return path !== null ? pathToFileURL(path).href : null;
+};
 ```
 
-To get around this limitation, use `module.createRequire` as seen below. Credit to @tpluscode for [describing this approach.](https://github.com/iambumblehead/esmock/issues/235)
+And usage example:
+
+```javascript
+import { resolver } from "./resolver.js";
+
+await esmock("./module.js", { ApnpModule: { foo: () => "bar" } }, null, {
+  resolver,
+});
+```
+
+Previous workaround - to use `module.createRequire` as seen below. Credit to @tpluscode for [describing this approach.](https://github.com/iambumblehead/esmock/issues/235)
 ``` javascript
 import test from 'node:test'
 import assert from 'node:assert/strict'
