@@ -287,6 +287,25 @@ test('should locate modules from parentUrl, transpiled location', async () => {
 })
 ```
 
+Calling `esmock` without a parentUrl. Used when without separated transpiling steps
+```ts
+import test from 'node:test'
+import assert from 'node:assert'
+import esmock from 'esmock'
+import type Rabbit from '../rabbit.js'
+
+test('specify the type of export returned', async () => {
+  const rabbit = await esmock<Rabbit>('../rabbit.js', {
+    '../util.js': {
+      multiply: (numbers: number[]): number => (
+        numbers.reduce((acc, n) => acc *= n, 1))
+    }
+  })
+
+  assert.equal(rabbit.makebabies(), '🐇🐇🐇🐇🐇🐇🐇🐇🐇🐇🐇🐇🐇')
+})
+```
+
  * [examples, chaining loaders][12]
  * [examples, defining parentUrl](https://github.com/iambumblehead/esmock/blob/master/tests/tests-source-map/src/__tests__/index.test.ts)
  * [examples, using ts and jest,](https://github.com/iambumblehead/esmock/tree/master/tests/tests-jest-ts) jest-light-runner required
